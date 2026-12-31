@@ -1,232 +1,129 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="VULTURE is an experimental satellite and onboard autonomy project exploring spacecraft health monitoring, fault-aware operation and mission continuity."/>
-  <title>VULTURE | Intelligent Autonomous Space Systems</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#050914;--panel:#0b1220;--panel2:#0f1b2e;--blue:#5ea7ff;--cyan:#70e1ff;--ink:#eaf2ff;--muted:#91a4c0;--line:rgba(148,170,205,.16);--green:#7ee0b2}
-    *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{font-family:Inter,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 75% 5%,rgba(30,90,170,.18),transparent 40%),radial-gradient(ellipse at 10% 70%,rgba(12,60,100,.14),transparent 35%)}
-    a{color:inherit;text-decoration:none}header{position:sticky;top:0;z-index:20;background:rgba(5,9,20,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-    .nav{max-width:1200px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:.2px}
-    .logo .mark{width:42px;height:42px;display:block;object-fit:contain;filter:drop-shadow(0 0 12px rgba(80,190,220,.16))}.brand-name{display:flex;flex-direction:column;line-height:1.15}.brand-name small{font-size:10px;letter-spacing:1.5px;color:#8da9c8;font-weight:600;margin-top:4px}
-    nav{display:flex;align-items:center;gap:26px;color:#b7c6dc;font-weight:500;font-size:14px}.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#276be2,#359fe8);color:#fff;font-weight:650;border-radius:12px;padding:12px 18px;border:1px solid rgba(130,190,255,.2);cursor:pointer;transition:.25s;box-shadow:0 8px 24px rgba(27,100,220,.18)}
-    .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn.ghost{background:rgba(255,255,255,.035);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-    .wrap{max-width:1200px;margin:auto;padding:0 24px}.hero{padding:90px 0 62px;display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;min-height:590px}
-    .pill{display:inline-flex;align-items:center;gap:9px;background:rgba(74,154,255,.1);border:1px solid rgba(88,164,255,.25);color:#9ccaff;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:22px}
-    h1{font-size:clamp(48px,6vw,76px);line-height:.99;letter-spacing:-3px;margin-bottom:22px;font-weight:800}h1 span{color:#80baff;display:block;font-size:clamp(22px,3vw,32px);letter-spacing:-.8px;line-height:1.25;margin-top:16px}
-    .lead{color:#a9bad2;font-size:18px;max-width:600px;margin-bottom:30px}.cta{display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap}
-    .sat-card{background:linear-gradient(145deg,rgba(15,29,49,.95),rgba(7,13,24,.98));border-radius:26px;padding:26px;border:1px solid rgba(125,169,220,.2);box-shadow:0 35px 100px rgba(0,0,0,.35),0 0 60px rgba(35,100,200,.08);cursor:pointer;transition:transform .35s,border .35s}
-    .sat-card:hover{transform:translateY(-5px);border-color:rgba(100,180,255,.45)}.sat-visual{height:280px;border-radius:20px;margin-bottom:22px;background:radial-gradient(circle at 50% 50%,#163a69 0%,#091525 55%,#050914 100%);display:grid;place-items:center;position:relative;overflow:hidden}
-    .sat-visual:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(116,177,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(116,177,255,.06) 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(circle,black,transparent 85%)}
-    .sat-visual:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;border:1px solid rgba(90,190,255,.22);box-shadow:0 0 50px rgba(55,140,255,.1);animation:orbit 24s linear infinite}
-    .sat-body{width:70px;height:60px;background:linear-gradient(135deg,#d9e8f9,#8199b5);border-radius:8px;position:relative;z-index:1;box-shadow:0 0 40px rgba(92,173,255,.4)}
-    .sat-body:before,.sat-body:after{content:"";position:absolute;top:10px;width:90px;height:40px;background:linear-gradient(90deg,#1355a7,#63c7ff,#174f9b);border:1px solid rgba(170,225,255,.4);border-radius:3px}.sat-body:before{left:-96px}.sat-body:after{right:-96px}
-    .sat-card h3{font-size:24px;letter-spacing:1.4px}.sat-card p{color:var(--muted)}.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-    .spec{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;color:#afc0d7}.spec strong{display:block;color:#e9f3ff;margin-bottom:3px}
-    .section{padding:76px 0}.kicker{color:#83bcff;font-size:11px;letter-spacing:2.4px;font-weight:750;margin-bottom:12px;text-align:center}h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.4px;margin-bottom:12px;text-align:center}
-    .sub{color:var(--muted);margin-bottom:36px;text-align:center;max-width:850px;margin-left:auto;margin-right:auto}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .card{background:linear-gradient(145deg,rgba(13,23,39,.92),rgba(9,15,27,.92));border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 14px 40px rgba(0,0,0,.16);transition:transform .3s,border-color .3s}
-    .card:hover{transform:translateY(-4px);border-color:rgba(105,174,255,.3)}.card h3{font-size:18px;margin-bottom:8px}.card p{color:#9eb0c8;font-size:14px}
-    .icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(55,130,230,.13);color:#8fc6ff;margin-bottom:16px;font-weight:800;font-size:20px;border:1px solid rgba(99,172,255,.17)}
-    .status{background:linear-gradient(135deg,rgba(15,40,65,.9),rgba(8,18,32,.95));border:1px solid rgba(89,166,255,.28);border-radius:18px;padding:22px;margin:16px 0;color:#b7c9df}.status strong{color:#e7f4ff}
-    .brief{display:none;background:linear-gradient(145deg,#0c1728,#08111e);border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,48px);margin:24px 0}.brief.open{display:block;animation:fadeUp .5s ease}
-    .brief h2{text-align:left;margin-bottom:8px}.brief h3{margin:26px 0 10px;font-size:21px;color:#dcecff}.brief p,.brief li{margin-bottom:9px;color:#a9bad2}.brief ul{padding-left:22px;margin-bottom:15px}.phase{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start}.phase-num{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#276be2,#52c3ef);color:white;display:grid;place-items:center;font-size:13px;font-weight:700;flex-shrink:0}
-    footer{margin-top:35px;background:#070d18;border-top:1px solid var(--line);padding:30px 0 40px}.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;color:#8193ad;font-size:13px;flex-wrap:wrap}
-    #progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#3379f5,#70e1ff);z-index:99}
-    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
-    @keyframes orbit{to{transform:rotate(360deg)}}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-    @media(max-width:900px){.hero,.grid{grid-template-columns:1fr}.hero{padding-top:60px;gap:32px}h1{letter-spacing:-2px}nav .hide{display:none}.specs{grid-template-columns:1fr 1fr}}
-    @media(max-width:540px){.logo .mark{width:36px;height:36px}.wrap{padding:0 18px}.nav{padding:13px 18px}.hero{padding-top:46px}.sat-visual{height:220px}.specs{grid-template-columns:1fr}.section{padding:55px 0}.cta .btn{width:100%;justify-content:center}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-  
-    /* Refined spacecraft illustration */
-    .sat-visual{height:240px!important;background:radial-gradient(ellipse at 50% 48%,rgba(33,89,155,.28),transparent 58%),linear-gradient(145deg,#091525,#050914)!important}
-    .sat-visual:before{width:290px!important;height:150px!important;border:1px solid rgba(90,190,255,.13)!important;transform:rotate(-24deg);box-shadow:none!important}
-    .sat-illustration{width:min(100%,410px);height:220px;position:relative;z-index:1;filter:drop-shadow(0 12px 24px rgba(0,0,0,.2))}
-    .sat-illustration .panel{fill:#164b83;stroke:#75baff;stroke-width:1.2}.sat-illustration .panelcell{stroke:#79baff;stroke-width:.65;opacity:.55}.sat-illustration .bus{fill:#d2dfed;stroke:#f4f8ff;stroke-width:1}.sat-illustration .detail{fill:#8199b5}.sat-illustration .accent{fill:#69c6ff}.sat-illustration .line{stroke:#8ccfff;stroke-width:2;fill:none;stroke-linecap:round}
-    @media(prefers-reduced-motion:no-preference){.sat-illustration{animation:satFloat 7s ease-in-out infinite}@keyframes satFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="VULTURE: reliable, affordable technology for space exploration. An experimental satellite systems programme.">
+<title>VULTURE | Ozentime Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--line:rgba(153,190,224,.16);--text:#edf5ff;--muted:#a4b6ca;--sub:#71869f;--blue:#7db8ff;--cyan:#72e0e8;--green:#82d6ad;--amber:#e8bd79;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 82% 0%,rgba(35,103,167,.19),transparent 35rem),radial-gradient(ellipse at 0% 52%,rgba(23,77,111,.12),transparent 34rem),var(--bg);font:16px/1.7 Manrope,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("vulture-logo.png") no-repeat center 53%/min(68vw,760px);opacity:.035;filter:grayscale(1)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:linear-gradient(rgba(145,183,220,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(145,183,220,.09) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(var(--max),calc(100% - 48px));margin:auto}.mono,.eyebrow,.section-index,.metric-label,.tag{font-family:"DM Mono",monospace}.topline{height:3px;background:linear-gradient(90deg,#3b78d8,var(--cyan),transparent 82%)}
+header{position:sticky;top:0;z-index:50;background:rgba(5,13,24,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:12px;min-width:220px}.brand img{width:43px;height:43px;object-fit:contain;filter:drop-shadow(0 0 12px rgba(114,224,232,.18))}.brand-text{display:grid;line-height:1.15;font-weight:800;letter-spacing:.02em}.brand-text small{margin-top:5px;color:var(--sub);font:10px "DM Mono",monospace;letter-spacing:.17em}
+nav{display:flex;align-items:center;gap:25px;color:#c1d0e1;font-size:13px;font-weight:700}nav a:not(.button):hover{color:var(--cyan)}.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border-radius:7px;border:1px solid rgba(125,184,255,.35);color:white;background:linear-gradient(135deg,#245ca6,#287f9c);font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 28px rgba(22,91,155,.18);transition:.2s}.button:hover{transform:translateY(-2px);filter:brightness(1.12)}.button.secondary{background:rgba(255,255,255,.035);border-color:var(--line);box-shadow:none;color:#dce9f7}.menu-toggle{display:none;background:none;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 11px}
+.hero{min-height:620px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:58px;padding:88px 0 74px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.19em;text-transform:uppercase}.hero .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:22px}.hero .eyebrow:before{content:"";width:34px;height:1px;background:var(--cyan)}
+h1{margin:0;font-size:clamp(52px,7vw,88px);line-height:.98;letter-spacing:-.075em;font-weight:800}h1 span{display:block;margin-top:20px;color:var(--blue);font-size:clamp(23px,3.1vw,36px);line-height:1.2;letter-spacing:-.045em}.hero-copy{max-width:650px;margin:25px 0 30px;color:var(--muted);font-size:17px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px}.hero-note{margin-top:23px;color:var(--sub);font:10px "DM Mono",monospace;letter-spacing:.09em}
+.mission-visual{position:relative;min-height:390px;padding:25px;overflow:hidden;border:1px solid rgba(125,184,255,.2);border-radius:12px;background:linear-gradient(145deg,rgba(17,42,68,.9),rgba(5,14,26,.97));box-shadow:0 28px 80px rgba(0,0,0,.3)}.mission-visual:before{content:"";position:absolute;inset:0;opacity:.28;background-image:linear-gradient(rgba(117,173,224,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(117,173,224,.12) 1px,transparent 1px);background-size:30px 30px;mask-image:radial-gradient(ellipse,black,transparent 78%)}
+.visual-head,.visual-foot{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;color:#9fb6cf;font:10px "DM Mono",monospace;letter-spacing:.12em}.visual-foot{position:absolute;bottom:22px;left:25px;right:25px}.satellite{position:absolute;width:100%;height:270px;left:0;top:54px}.orbit{position:absolute;width:300px;height:160px;border:1px solid rgba(114,224,232,.32);border-radius:50%;left:50%;top:49%;transform:translate(-50%,-50%) rotate(-23deg)}.orbit.two{width:370px;height:210px;border-color:rgba(125,184,255,.13);transform:translate(-50%,-50%) rotate(35deg)}.satellite svg{position:absolute;width:min(100%,430px);height:260px;inset:0;margin:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.35))}.visual-caption{position:absolute;left:25px;bottom:57px;color:#d9eaff;font-size:13px;font-weight:800;letter-spacing:.12em}.visual-caption small{display:block;color:var(--sub);font:10px "DM Mono",monospace;margin-top:3px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:rgba(6,15,27,.52)}.metric{padding:22px 20px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric-label{color:var(--sub);font-size:10px;letter-spacing:.12em;text-transform:uppercase}.metric-value{display:block;margin-top:5px;font-size:16px;font-weight:800}
+section.content-section{padding:88px 0}.section-heading{max-width:780px;margin:0 auto 40px;text-align:center}.section-index{color:var(--cyan);font-size:10px;letter-spacing:.18em}h2{margin:10px 0 13px;font-size:clamp(30px,4.2vw,47px);line-height:1.12;letter-spacing:-.055em}.section-heading p{color:var(--muted);margin:0;font-size:15px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{min-height:205px;padding:25px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,rgba(13,27,45,.9),rgba(7,17,30,.88));transition:transform .22s,border-color .22s}.card:hover{transform:translateY(-4px);border-color:rgba(114,224,232,.34)}.card-icon{width:39px;height:39px;display:grid;place-items:center;margin-bottom:17px;border:1px solid rgba(114,224,232,.22);border-radius:8px;color:var(--cyan);background:rgba(72,166,191,.09);font:12px "DM Mono",monospace}.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+.principle{display:grid;grid-template-columns:.85fr 1.15fr;gap:38px;align-items:center;padding:36px;border:1px solid rgba(114,224,232,.22);border-radius:12px;background:linear-gradient(115deg,rgba(19,56,77,.55),rgba(10,23,39,.9))}.principle h2{margin:9px 0 0;font-size:clamp(28px,3.5vw,40px)}.principle-copy{color:var(--muted);font-size:14px}.principle-copy strong{color:var(--text)}
+.status-panel{padding:27px;border:1px solid rgba(125,184,255,.24);border-radius:11px;background:linear-gradient(135deg,rgba(17,43,69,.9),rgba(8,18,31,.95))}.status-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.status-top h3{margin:0;font-size:19px}.tag{padding:5px 9px;border:1px solid rgba(232,189,121,.32);border-radius:4px;color:var(--amber);font-size:9px;letter-spacing:.1em;text-transform:uppercase}.status-list{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}.status-item{display:flex;gap:12px;padding:15px 0;border-top:1px solid var(--line)}.dot{flex:0 0 8px;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--amber)}.dot.green{background:var(--green)}.status-item strong{display:block;font-size:13px}.status-item span{display:block;color:var(--muted);font-size:12px}.disclaimer{margin:18px 0 0;color:var(--sub);font-size:11px}
+.timeline{position:relative;max-width:850px;margin:auto}.timeline:before{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--cyan),rgba(125,184,255,.08))}.milestone{position:relative;display:grid;grid-template-columns:36px 1fr;gap:18px;padding-bottom:27px}.milestone:last-child{padding-bottom:0}.milestone-number{position:relative;z-index:1;width:35px;height:35px;display:grid;place-items:center;border:1px solid rgba(114,224,232,.35);border-radius:50%;background:#0b1b2c;color:var(--cyan);font:11px "DM Mono",monospace}.milestone h3{margin:1px 0 5px;font-size:15px}.milestone p{margin:0;color:var(--muted);font-size:13px}.state{margin-left:8px;color:var(--sub);font:9px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.mission-brief{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(8,19,33,.86)}.brief-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 25px;color:var(--text);text-align:left;border:0;background:transparent;cursor:pointer}.brief-toggle strong{display:block;font-size:16px}.brief-toggle span span{display:block;margin-top:3px;color:var(--muted);font-size:12px}.brief-toggle b{color:var(--cyan);font-size:22px;transition:transform .2s}.brief-body{display:none;padding:0 25px 28px;border-top:1px solid var(--line)}.mission-brief.open .brief-body{display:block}.mission-brief.open .brief-toggle b{transform:rotate(45deg)}.brief-body h3{margin:24px 0 7px;font-size:15px}.brief-body p,.brief-body li{color:var(--muted);font-size:13px}.brief-body ul{padding-left:20px}
+footer{margin-top:40px;border-top:1px solid var(--line);background:rgba(3,9,17,.75)}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:28px 0;color:var(--sub);font-size:11px}.footer-inner .brand{min-width:0}.footer-inner .brand img{width:35px;height:35px}#scroll-progress{position:fixed;z-index:100;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,#397fe1,var(--cyan))}.fade{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}.fade.visible{opacity:1;transform:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:35px;padding-top:65px}.mission-visual{min-height:350px}.grid{grid-template-columns:repeat(2,1fr)}.principle{grid-template-columns:1fr;gap:15px}nav{gap:15px}}
+@media(max-width:650px){.container{width:calc(100% - 34px)}.nav{min-height:68px}.brand{min-width:0}.brand img{width:37px;height:37px}.menu-toggle{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;padding:17px 22px 22px;align-items:stretch;flex-direction:column;gap:17px;background:rgba(5,13,24,.98);border-bottom:1px solid var(--line)}nav.open{display:flex}nav .button{width:100%}.hero{padding:53px 0 50px;min-height:auto}h1{font-size:clamp(48px,15vw,70px)}.hero-copy{font-size:15px}.mission-visual{min-height:310px;padding:18px}.satellite{top:38px}.visual-foot{left:18px;right:18px;bottom:16px}.visual-caption{left:18px;bottom:51px}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.metric{padding:16px}section.content-section{padding:64px 0}.grid,.status-list{grid-template-columns:1fr}.card{min-height:0}.principle{padding:25px}.status-panel{padding:20px}.footer-inner{align-items:flex-start;flex-direction:column}body:before{background-size:105vw;opacity:.025}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
 
+/* Deep-space visual refinement */
+:root{--bg:#02050c;--panel:#070d18;--line:rgba(143,177,215,.13);--text:#f1f6ff;--muted:#9aabc0;--sub:#64758d;--blue:#82baff;--cyan:#72dce8}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(21,54,96,.28),transparent 38rem),radial-gradient(ellipse at 88% 38%,rgba(14,48,73,.12),transparent 30rem),radial-gradient(ellipse at 12% 72%,rgba(18,32,62,.12),transparent 34rem),#02050c}
+body:before{opacity:.028;filter:grayscale(1) brightness(1.3)}
+body:after{opacity:.075;background-image:radial-gradient(1px 1px at 8% 18%,rgba(222,239,255,.85) 50%,transparent 100%),radial-gradient(1px 1px at 24% 72%,rgba(222,239,255,.65) 50%,transparent 100%),radial-gradient(1px 1px at 43% 31%,rgba(222,239,255,.7) 50%,transparent 100%),radial-gradient(1px 1px at 68% 14%,rgba(222,239,255,.8) 50%,transparent 100%),radial-gradient(1px 1px at 83% 62%,rgba(222,239,255,.6) 50%,transparent 100%),radial-gradient(1px 1px at 94% 37%,rgba(222,239,255,.7) 50%,transparent 100%),linear-gradient(rgba(105,146,190,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(105,146,190,.045) 1px,transparent 1px);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,80px 80px,80px 80px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+header{background:rgba(2,5,12,.94);border-bottom-color:rgba(143,177,215,.12)}
+.mission-visual{background:radial-gradient(ellipse at 50% 45%,rgba(14,43,69,.55),transparent 68%),linear-gradient(145deg,#080f1d,#030710 82%);border-color:rgba(125,184,255,.16);box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.card{background:linear-gradient(145deg,rgba(8,15,27,.96),rgba(3,7,14,.98));border-color:rgba(143,177,215,.12)}
+.status-panel{background:linear-gradient(135deg,#081323,#030811 88%);border-color:rgba(125,184,255,.17)}
+.principle{background:linear-gradient(115deg,rgba(7,25,39,.9),rgba(3,8,16,.98));border-color:rgba(114,220,232,.16)}
+.mission-brief{background:rgba(4,10,19,.96)}
+.metric{background:rgba(2,6,13,.48)}
+footer{background:rgba(1,3,8,.94)}
+@media(max-width:650px){body:before{opacity:.02}body:after{opacity:.06}}
 </style>
 </head>
-<body>\n  <div id="progress"></div>
-  <header>
-    <div class="nav">
-      <a class="logo" href="#top"><img class="mark" src="vulture-logo.png" alt="VULTURE project logo"><span class="brand-name">Ozentime Space<small>VULTURE PROGRAMME</small></span></a>
-      <nav>
-        <a class="hide" href="#vulture">Vulture</a>
-        <a class="hide" href="#ops">Operations</a>
-        <a class="hide" href="#status">Development</a>
-        <a class="btn" href="#vulture">View satellite</a>
-      </nav>
-    </div>
-  </header>
+<body>
+<div class="topline"></div><div id="scroll-progress" aria-hidden="true"></div>
+<header><div class="container nav">
+<a class="brand" href="#top" aria-label="VULTURE home"><img src="vulture-logo.png" alt="VULTURE logo"><span class="brand-text">OZENTIME SPACE<small>VULTURE PROGRAMME</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+<nav id="mainNav" aria-label="Main navigation"><a href="#mission">Mission</a><a href="#architecture">Architecture</a><a href="#operations">Capabilities</a><a href="#development">Development</a><a class="button" href="#brief">MISSION BRIEF ↗</a></nav>
+</div></header>
+<main id="top"><div class="container">
+<section class="hero">
+<div class="fade"><div class="eyebrow">INDEPENDENT SPACE SYSTEMS PROGRAMME · PROTOTYPE</div>
+<h1>VULTURE<span>Reliable. Affordable.<br>Built for Space Exploration.</span></h1>
+<p class="hero-copy">We are developing practical, resilient space technology through disciplined engineering. VULTURE explores onboard computing, system health awareness and fault-conscious operation with a simple belief: meaningful space exploration should become more accessible without compromising engineering integrity.</p>
+<div class="hero-actions"><a class="button" href="#mission">EXPLORE THE MISSION →</a><a class="button secondary" href="#development">VIEW DEVELOPMENT STATUS</a></div>
+<div class="hero-note">BUILD SMALL · TEST HONESTLY · IMPROVE CONTINUOUSLY</div></div>
+<div class="mission-visual fade" role="img" aria-label="Technical illustration of a small satellite with solar panels">
+<div class="visual-head"><span>VULTURE / SYSTEMS CONCEPT</span><span>PROGRAMME 001</span></div><div class="orbit"></div><div class="orbit two"></div>
+<div class="satellite"><svg viewBox="0 0 440 260" aria-hidden="true"><defs><linearGradient id="panel" x1="0" x2="1"><stop stop-color="#123b68"/><stop offset=".5" stop-color="#2778a7"/><stop offset="1" stop-color="#123b68"/></linearGradient><linearGradient id="bus" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f5fb"/><stop offset="1" stop-color="#829ab4"/></linearGradient></defs><g transform="translate(220 128) rotate(-12)"><rect x="-184" y="-36" width="116" height="72" rx="3" fill="url(#panel)" stroke="#82c7ff"/><rect x="68" y="-36" width="116" height="72" rx="3" fill="url(#panel)" stroke="#82c7ff"/><g stroke="#8ccfff" stroke-width="1" opacity=".62"><path d="M-155 -36V36 M-126 -36V36 M-97 -36V36 M-184 0H-68 M97 -36V36 M126 -36V36 M155 -36V36 M68 0H184"/></g><path d="M-68 0H-42 M42 0H68" stroke="#a7dfff" stroke-width="3"/><rect x="-42" y="-48" width="84" height="96" rx="8" fill="url(#bus)" stroke="#f5f9ff" stroke-width="1.5"/><rect x="-27" y="-32" width="54" height="28" rx="3" fill="#526c88"/><rect x="-19" y="6" width="38" height="25" rx="4" fill="#b8cce0"/><circle cx="0" cy="18" r="8" fill="#5ed3df"/><path d="M0 -48V-73 M-13 -73H13 M42 28L63 49" stroke="#8ccfff" stroke-width="2" fill="none"/><circle cx="65" cy="51" r="5" fill="#72e0e8"/></g></svg></div>
+<div class="visual-caption">VULTURE<small>EXPERIMENTAL SATELLITE SYSTEMS</small></div><div class="visual-foot"><span>ENGINEERING CONCEPT</span><span>NOT TO SCALE</span></div></div>
+</section>
+<div class="metrics fade"><div class="metric"><span class="metric-label">Programme</span><span class="metric-value">Independent R&amp;D</span></div><div class="metric"><span class="metric-label">Primary compute</span><span class="metric-value">ESP32-S3</span></div><div class="metric"><span class="metric-label">Supervisory path</span><span class="metric-value">ESP32-C3</span></div><div class="metric"><span class="metric-label">Current stage</span><span class="metric-value">Bench validation</span></div></div>
 
-  <main class="wrap" id="top">
-    <section class="hero reveal">
-      <div>
-        <div class="pill">INDEPENDENT SPACE SYSTEMS RESEARCH · PROTOTYPE</div>
-        <h1>VULTURE<span>Intelligent Autonomous Systems for Space</span></h1>
-        <p class="lead">An experimental satellite programme exploring resilient onboard computing: systems that monitor their own health, recognise faults, protect critical functions and support mission continuity. Built incrementally, tested honestly, and developed toward a future space demonstration.</p>
-        <div class="cta">
-          <button class="btn" id="openBrief">Full mission brief →</button>
-          <a class="btn ghost" href="#ops">See operations</a>
-        </div>
-      </div>
-      <div class="sat-card" id="satCard">
-        <div class="sat-visual"><div class="sat-orbit"></div><svg class="sat-illustration" viewBox="0 0 420 230" role="img" aria-label="Illustration of a small experimental satellite with solar panels">
-          <g transform="translate(210 115) rotate(-12)">
-            <rect class="panel" x="-150" y="-31" width="104" height="62" rx="3"/><rect class="panel" x="46" y="-31" width="104" height="62" rx="3"/>
-            <g class="panelcell"><path d="M-124 -31V31 M-98 -31V31 M-72 -31V31 M-150 0H-46 M72 -31V31 M98 -31V31 M124 -31V31 M46 0H150"/></g>
-            <path class="line" d="M-46 0H-28 M28 0H46"/><rect class="bus" x="-28" y="-36" width="56" height="72" rx="7"/><rect class="detail" x="-18" y="-25" width="36" height="22" rx="3"/><circle class="accent" cx="0" cy="12" r="8"/><path class="line" d="M0 -36V-53 M-10 -53H10 M28 20L47 35"/><circle class="accent" cx="49" cy="37" r="4"/>
-          </g></svg></div>
-        <h3>VULTURE</h3>
-        <p style="color:#9aafc8;margin:6px 0 0;font-size:14px;">Autonomous satellite systems demonstrator</p>
-        <div class="specs">
-          <div class="spec"><strong>Primary compute</strong> ESP32-S3 prototype</div>
-          <div class="spec"><strong>Supervisor concept</strong> ESP32-C3</div>
-          <div class="spec"><strong>Engineering focus</strong> Resilience & autonomy</div>
-          <div class="spec"><strong>Project stage</strong> Bench development</div>
-        </div>
-        <p style="margin-top:12px;font-size:13px;color:#1d4ed8;font-weight:600;">Click for full brief</p>
-      </div>
-    </section>
+<section class="content-section" id="mission"><div class="section-heading fade"><div class="section-index">01 / MISSION OVERVIEW</div><h2>Make space technology more accessible</h2><p>VULTURE is an experimental satellite systems programme. Our long-term goal is to develop reliable and affordable technology that can contribute to future space exploration. We advance through measurable prototypes, not claims ahead of evidence.</p></div>
+<div class="grid"><article class="card fade"><div class="card-icon">01</div><h3>Reliable by design</h3><p>Build systems that observe their own condition, identify abnormal behaviour and handle faults in a controlled, understandable way.</p></article><article class="card fade"><div class="card-icon">02</div><h3>Affordable engineering</h3><p>Explore compact, accessible components and practical architectures that lower barriers to experimentation and learning.</p></article><article class="card fade"><div class="card-icon">03</div><h3>Space exploration</h3><p>Progress from bench prototypes toward validated subsystems and, subject to future testing and partnerships, a space-based demonstration.</p></article></div></section>
 
-    <section class="section reveal" id="vulture">
-      <div class="kicker">MISSION OVERVIEW</div>
-      <h2>What VULTURE is</h2>
-      <p class="sub">A small satellite designed to operate independently, observe its surroundings, process information onboard, make basic autonomous decisions, and communicate selected information back to Earth.</p>
-      <div class="grid">
-        <article class="card"><div class="icon">◎</div><h3>Reach space</h3><p>The project's first ambition is deliberately straightforward: get a working demonstrator into space through gradual prototyping and iteration.</p></article>
-        <article class="card"><div class="icon">👁</div><h3>Sense & track</h3><p>Acquire visual information, interpret observations onboard, and perform mission-defined tracking tasks within its capability.</p></article>
-        <article class="card"><div class="icon">🧠</div><h3>Onboard intelligence</h3><p>Process observations locally, execute programmed mission logic, and reduce dependence on continuous ground control.</p></article>
-      </div>
-    </section>
+<section class="content-section" id="architecture"><div class="section-heading fade"><div class="section-index">02 / SYSTEM ARCHITECTURE</div><h2>Compact computing. Independent supervision.</h2><p>The current electronics direction uses two microcontrollers with distinct intended roles. The architecture is being developed and validated incrementally.</p></div>
+<div class="grid"><article class="card fade"><div class="card-icon">S3</div><h3>Primary controller</h3><p>The ESP32-S3 is the primary onboard computing platform for the current prototype and its firmware baseline.</p></article><article class="card fade"><div class="card-icon">C3</div><h3>Supervisory controller</h3><p>The ESP32-C3 is intended to provide an independent supervisory path. Its operational behaviour and handover mechanisms still require validation.</p></article><article class="card fade"><div class="card-icon">IMU</div><h3>Attitude sensing</h3><p>The ACU incorporates an MPU6500 inertial measurement unit for motion sensing. Sensor performance and integrated control behaviour remain subject to testing.</p></article></div></section>
 
-    <section class="section reveal" id="ops">
-      <div class="kicker">ONBOARD AUTONOMY</div>
-      <h2>Six engineering capabilities</h2>
-      <p class="sub">These capabilities guide the firmware architecture. Their implementation and validation status is tracked separately; the presence of a software feature does not prove flight-ready behaviour.</p>
-      <div class="grid">
-        <article class="card"><div class="icon">01</div><h3>Self-monitoring</h3><p>Observe software health, memory conditions, subsystem state and operating status.</p></article>
-        <article class="card"><div class="icon">02</div><h3>Fault detection</h3><p>Identify abnormal states, missing responses and health-check failures, then record useful diagnostics.</p></article>
-        <article class="card"><div class="icon">03</div><h3>Self-protection</h3><p>Apply conservative software policies and keep unverified hardware actions disabled.</p></article>
-        <article class="card"><div class="icon">04</div><h3>Controlled recovery</h3><p>Explore bounded recovery attempts and safe handling rather than uncontrolled restart loops.</p></article>
-        <article class="card"><div class="icon">05</div><h3>Dual-MCU supervision</h3><p>Develop an ESP32-S3 primary and ESP32-C3 supervisory architecture. Physical failover remains subject to hardware interlock validation.</p></article>
-        <article class="card"><div class="icon">06</div><h3>Resource management</h3><p>Prioritise safety-critical work and keep execution cooperative and resource-conscious.</p></article>
-      </div>
-    </section>
+<section class="content-section" id="operations"><div class="section-heading fade"><div class="section-index">03 / ENGINEERING CAPABILITIES</div><h2>Six capabilities guiding development</h2><p>These are engineering objectives. Each capability must be demonstrated through repeatable tests before it can be considered validated.</p></div>
+<div class="grid"><article class="card fade"><div class="card-icon">01</div><h3>Self-monitoring</h3><p>Observe software health, memory conditions, subsystem state and operating status.</p></article><article class="card fade"><div class="card-icon">02</div><h3>Fault detection</h3><p>Identify abnormal states, missing responses and health-check failures, then retain useful diagnostics.</p></article><article class="card fade"><div class="card-icon">03</div><h3>Self-protection</h3><p>Apply conservative software policies and keep unverified hardware actions disabled.</p></article><article class="card fade"><div class="card-icon">04</div><h3>Controlled recovery</h3><p>Explore bounded recovery attempts and safe handling rather than uncontrolled restart loops.</p></article><article class="card fade"><div class="card-icon">05</div><h3>Dual-MCU supervision</h3><p>Develop an ESP32-S3 primary and ESP32-C3 supervisory architecture. Physical arbitration and failover require independent validation.</p></article><article class="card fade"><div class="card-icon">06</div><h3>Resource management</h3><p>Prioritise critical work and keep execution compact, efficient and resource-conscious.</p></article></div></section>
 
-    <section class="section reveal" id="status">
-      <div class="kicker">DEVELOPMENT STATUS</div>
-      <h2>Bench development · evidence-led progress</h2>
-      <div class="status" style="max-width:850px;margin:0 auto;">
-        <strong>Demonstrated milestone:</strong> An ESP32-S3 firmware build was successfully uploaded and flash verification completed on the physical board. The reported build used 411,317 bytes (31% of the configured application partition) and 29,024 bytes of global variables (8% of the reported dynamic-memory allocation).<br><br>
-        <strong>Current hardware direction:</strong> ESP32-S3 primary controller with an ESP32-C3 supervisory-controller concept. The S3 upload does not establish that the C3 supervisor, physical arbitration, radio, power switching or autonomous failover has been validated.<br><br>
-        <strong>Design decision:</strong> Camera functionality is not part of the current active firmware direction. Development is focused on compact onboard computing, health awareness and fault-aware operation.<br><br>
-        <strong>Not yet demonstrated:</strong> Space-environment tolerance, radiation resilience, thermal-vacuum performance, vibration qualification, flight readiness and orbital operation.
-      </div>
-      <p class="sub" style="margin-top:16px;">VULTURE remains an experimental bench-development project. Firmware upload success is a development milestone, not spacecraft qualification.</p>
-    </section>
+<section class="content-section"><div class="principle fade"><div><div class="section-index">OUR ENGINEERING PHILOSOPHY</div><h2>Ambition with evidence.<br>Progress without shortcuts.</h2></div><div class="principle-copy"><p><strong>Reliable, affordable technology for space exploration</strong> is the goal. Reliability is not a slogan or a feature checkbox: it is earned through inspection, measurement, repeatable testing and transparent reporting.</p><p>We will distinguish clearly between what is designed, what is built, what has been tested and what has actually been demonstrated. A successful firmware upload is a milestone—not proof of flight readiness.</p></div></div></section>
 
-    <div class="brief" id="brief">
-      <h2 style="text-align:left;margin-bottom:6px;">VULTURE — Full Mission Brief</h2>
-      <p style="color:#64748b;margin-bottom:16px;">Intelligent Autonomous Satellite Systems Demonstrator</p>
+<section class="content-section" id="development"><div class="section-heading fade"><div class="section-index">04 / DEVELOPMENT STATUS</div><h2>Current status — December 2026</h2><p>A transparent snapshot of the work completed, the current direction and the validation still ahead.</p></div>
+<div class="status-panel fade"><div class="status-top"><h3>VULTURE engineering status</h3><span class="tag">Prototype · bench development</span></div><div class="status-list">
+<div class="status-item"><i class="dot green"></i><div><strong>ACU physical assembly</strong><span>Physical assembly reported complete; integrated testing remains pending.</span></div></div>
+<div class="status-item"><i class="dot green"></i><div><strong>ESP32-S3 V8 baseline</strong><span>Existing working baseline is being preserved; no changes planned.</span></div></div>
+<div class="status-item"><i class="dot"></i><div><strong>ESP32-C3 supervision</strong><span>Supervisory operation and coordination still require validation.</span></div></div>
+<div class="status-item"><i class="dot"></i><div><strong>Hardware arbitration</strong><span>Physical interlocking and safe ownership transfer are not yet demonstrated.</span></div></div>
+<div class="status-item"><i class="dot"></i><div><strong>VULTURE Space Simulator</strong><span>Initial PC application planned: USB connectivity, command console, live monitoring and event logging.</span></div></div>
+<div class="status-item"><i class="dot"></i><div><strong>Space-environment qualification</strong><span>Radiation, thermal-vacuum, vibration and flight qualification remain future work.</span></div></div>
+</div><p class="disclaimer">Status labels describe the current project record, not independent certification. No orbital operation or space qualification is claimed.</p></div>
+<div class="timeline fade" style="margin-top:42px">
+<div class="milestone"><div class="milestone-number">01</div><div><h3>Concept and system design <span class="state">Development history</span></h3><p>Establish the mission concept, initial architecture and engineering objectives.</p></div></div>
+<div class="milestone"><div class="milestone-number">02</div><div><h3>Prototype construction <span class="state">Physical work progressed</span></h3><p>Develop the experimental hardware, structure and onboard electronics.</p></div></div>
+<div class="milestone"><div class="milestone-number">03</div><div><h3>ACU assembly <span class="state">Assembly reported complete</span></h3><p>Complete the physical ACU assembly, then proceed with systematic electrical and functional validation.</p></div></div>
+<div class="milestone"><div class="milestone-number">04</div><div><h3>Firmware and hardware validation <span class="state">Current focus</span></h3><p>Preserve the V8 baseline while checking actual board behaviour, sensor readings, communication and supervisory operation.</p></div></div>
+<div class="milestone"><div class="milestone-number">05</div><div><h3>VSE monitoring application <span class="state">Planned</span></h3><p>Build a straightforward PC interface to connect to the real controllers, issue supported commands and capture logs.</p></div></div>
+<div class="milestone"><div class="milestone-number">06</div><div><h3>Environmental testing and mission readiness <span class="state">Future objective</span></h3><p>Investigate appropriate independent testing, qualification requirements, partnerships and possible launch pathways.</p></div></div>
+</div></section>
 
-      <h3>1. Mission objective</h3>
-      <p>The primary objective is to develop and demonstrate a satellite capable of:</p>
-      <ul>
-        <li>Reaching space and operating in a space environment.</li>
-        <li>Autonomous observation and sensing.</li>
-        <li>Identifying and tracking objects or visual targets within its observation capability.</li>
-        <li>Performing onboard processing rather than relying entirely on Earth-based processing.</li>
-        <li>Operating through programmed mission logic and autonomous decisions.</li>
-        <li>Sending telemetry, status reports and selected mission information to a ground station.</li>
-        <li>Demonstrating a progression from a conceptual prototype to an actual space-based experiment.</li>
-      </ul>
-
-      <h3>2. Mission philosophy</h3>
-      <p><strong>Build small. Test honestly. Learn continuously. Reach space.</strong></p>
-      <p>The project does not pretend that a prototype is already a flight-ready spacecraft. Every stage is intended to produce practical evidence, lessons and improvements. The project will progress through design, prototype construction, software and hardware testing, independent validation, system integration and future launch preparation.</p>
-
-      <h3>3. Autonomous operation</h3>
-      <p>The satellite is intended to perform selected operations without constant human intervention. Operational logic will progressively support:</p>
-      <ul>
-        <li>Autonomous startup and operational states.</li>
-        <li>System health monitoring and fault reporting.</li>
-        <li>Prioritisation of safety-critical operations.</li>
-        <li>Controlled response to selected software faults.</li>
-        <li>Decision-making according to programmed rules.</li>
-        <li>System health monitoring.</li>
-        <li>Fault-aware operation and recovery.</li>
-        <li>Communication of selected information to Earth.</li>
-      </ul>
-      <p>The degree of autonomy will evolve as the project develops and is validated.</p>
-
-      <h3>4. Onboard computing architecture</h3>
-      <p>The current development direction uses an ESP32-S3 as the primary computing controller and an ESP32-C3 as a planned independent supervisory controller. Both targets are developed within a shared firmware source, with separate builds for each board. The supervisory architecture is intended to support health monitoring and controlled ownership management. Hardware interlocking and physical failover must be independently designed and validated before any shared load is controlled.</p>
-
-      <h3>5. Fault-aware autonomy</h3>
-      <p>The engineering objective is to develop six coordinated capabilities: self-monitoring, fault detection, self-protection, controlled recovery, dual-MCU supervision and resource management. These are development goals supported by evolving firmware components. Each capability must be tested independently and then in combination; no claim of autonomous space-qualified recovery is made.</p>
-
-      <h3>6. Communication and ground station</h3>
-      <p>The ground station will serve as the satellite's connection to Earth. Planned interaction focuses on receiving telemetry, monitoring mission health, receiving selected observation data, sending authorised commands, reviewing mission logs, and supporting troubleshooting. VULTURE is not a broadband communications satellite. Its communication capability supports sensing, monitoring and mission operations.</p>
-
-      <h3>7. Development journey</h3>
-      <div class="phase"><div class="phase-num">1</div><div><strong>Concept & design</strong><br>Establish the mission concept, objectives and initial design assumptions.</div></div>
-      <div class="phase"><div class="phase-num">2</div><div><strong>Prototype construction</strong><br>Develop the physical prototype and explore the satellite's structural design.</div></div>
-      <div class="phase"><div class="phase-num">3</div><div><strong>Prototype testing</strong><br>Perform initial structural tests, including planned drop, vibration and sound testing.</div></div>
-      <div class="phase"><div class="phase-num">4</div><div><strong>Electronics & firmware validation</strong><br>Progressively validate the onboard computing, sensing, software and operational behaviour.</div></div>
-      <div class="phase"><div class="phase-num">5</div><div><strong>Mission simulation & integration</strong><br>Integrate subsystems and test mission workflows under controlled conditions.</div></div>
-      <div class="phase"><div class="phase-num">6</div><div><strong>Space readiness</strong><br>Investigate the requirements, validation, partnerships and launch pathways necessary for a future space mission.</div></div>
-      <p style="font-size:13px;color:#64748b;margin-top:8px;">These are development stages, not a claim that any stage beyond current prototype testing has been completed.</p>
-
-      <h3>8. Current status</h3>
-      <div class="status">
-        VULTURE is in bench-level electronics and firmware development. An ESP32-S3 firmware build has been uploaded successfully and the written flash data was verified. The project is now focused on disciplined runtime observation and staged validation of its onboard computing architecture. The ESP32-C3 supervisory path and physical failover remain to be validated.
-      </div>
-
-      <h3>9. The team</h3>
-      <p>VULTURE is currently being developed by a team of four participants, bringing together practical experience, experimentation, engineering interest and collaborative problem-solving.</p>
-    </div>
-  </main>
-
-  <footer>
-    <div class="wrap foot">
-      <a class="logo" href="#top"><img class="mark" src="vulture-logo.png" alt="VULTURE project logo"><span class="brand-name">Ozentime Space<small>VULTURE PROGRAMME</small></span></a>
-      <span>VULTURE — Intelligent Autonomous Satellite Systems Demonstrator</span>
-      <span>© 2026 Ozentime Space Operation</span>
-    </div>
-  </footer>
-
-  <script>
-    const brief = document.getElementById("brief");
-    function toggleBrief() {
-      const opening = !brief.classList.contains("open");
-      brief.classList.toggle("open");
-      if (opening) brief.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    document.getElementById("openBrief").addEventListener("click", toggleBrief);
-    document.getElementById("satCard").addEventListener("click", toggleBrief);
-    const progress = document.getElementById("progress");
-    function updateProgress(){
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + "%";
-    }
-    window.addEventListener("scroll", updateProgress, {passive:true}); updateProgress();
-    const reveals = document.querySelectorAll(".reveal");
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-        if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}
-      }), {threshold:.12});
-      reveals.forEach(el => observer.observe(el));
-    } else reveals.forEach(el => el.classList.add("visible"));
-  </script>
-</body>
-</html>
+<section class="content-section" id="brief"><div class="section-heading fade"><div class="section-index">05 / PROGRAMME DOCUMENTATION</div><h2>Mission brief</h2><p>The longer view: why we are building VULTURE, how the system is intended to evolve and how progress will be evaluated.</p></div>
+<div class="mission-brief fade" id="missionBrief"><button class="brief-toggle" id="briefToggle" aria-expanded="false" aria-controls="briefBody"><span><strong>VULTURE — Full Mission Brief</strong><span>Objectives · engineering philosophy · architecture · development path</span></span><b aria-hidden="true">+</b></button>
+<div class="brief-body" id="briefBody">
+<h3>1. Mission objective</h3><p>The long-term objective is to develop reliable and affordable satellite technology that can contribute to space exploration. The programme progresses through experimental prototypes and validated subsystems toward the possibility of a future space-based demonstration.</p><ul><li>Develop compact onboard computing and sensing capabilities.</li><li>Explore autonomous operation and mission-defined decision logic.</li><li>Monitor system health and report faults with useful diagnostic information.</li><li>Communicate selected telemetry and mission information to a ground station.</li><li>Build evidence through staged testing and independent validation.</li></ul>
+<h3>2. Mission philosophy</h3><p><strong>Build small. Test honestly. Learn continuously. Reach space.</strong></p><p>The project does not present a prototype as a flight-ready spacecraft. Each stage should produce practical evidence, lessons and improvements. Claims will be limited to what has actually been built and demonstrated.</p>
+<h3>3. Onboard autonomy</h3><p>Selected operations are intended to work without constant human intervention. Development areas include startup states, system health monitoring, fault reporting, prioritisation of critical operations, controlled response to selected software faults and communication of status to Earth. The degree of autonomy will evolve only as it is validated.</p>
+<h3>4. Onboard computing architecture</h3><p>The current direction uses an ESP32-S3 as the primary computing controller and an ESP32-C3 as a planned independent supervisory controller. The ACU includes an MPU6500 inertial measurement unit. The physical assembly is complete according to the current project update, but integrated operation, controller coordination and failover remain to be tested. Hardware interlocking must be validated before shared loads are controlled.</p>
+<h3>5. Firmware baseline and camera scope</h3><p>The existing V8 firmware is treated as a frozen working baseline. The current project record keeps camera functionality outside the active development scope. Future work should not modify the baseline without an explicit decision and a controlled backup.</p>
+<h3>6. VULTURE Space Simulator</h3><p>VSE is a separate PC application planned to provide independent USB connections to the S3 and C3, a command console for supported device commands, live monitoring and timestamped event logging. The initial version is deliberately limited to monitoring and command interaction. Environmental simulation and fault injection are deferred until the basic application is stable.</p>
+<h3>7. Ground interaction</h3><p>The ground-side tools are intended to receive telemetry, monitor system health, issue authorised commands, retain mission logs and support troubleshooting. Actual command availability will depend on the firmware's implemented protocol.</p>
+<h3>8. Qualification and future work</h3><p>Space operation requires much more than successful bench operation. Radiation tolerance, thermal-vacuum behaviour, vibration, structural integrity, power performance, communications, safety and mission integration require suitable test plans and evidence. These remain future validation activities.</p>
+<h3>9. The team</h3><p>VULTURE is being developed collaboratively through practical experimentation, engineering interest and iterative problem-solving.</p>
+</div></div></section>
+</div></main>
+<footer><div class="container footer-inner"><a class="brand" href="#top"><img src="vulture-logo.png" alt=""><span class="brand-text">OZENTIME SPACE<small>VULTURE PROGRAMME</small></span></a><span>Reliable, affordable technology for space exploration.</span><span>© 2026 Ozentime Space Operation · Experimental programme</span></div></footer>
+<script>
+const menuToggle=document.getElementById("menuToggle"),mainNav=document.getElementById("mainNav");
+menuToggle.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.textContent=open?"×":"☰";});
+mainNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";}));
+const brief=document.getElementById("missionBrief"),briefToggle=document.getElementById("briefToggle");
+briefToggle.addEventListener("click",()=>{const open=brief.classList.toggle("open");briefToggle.setAttribute("aria-expanded",String(open));});
+const progress=document.getElementById("scroll-progress");
+function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+"%";}
+addEventListener("scroll",updateProgress,{passive:true});addEventListener("resize",updateProgress);updateProgress();
+const items=document.querySelectorAll(".fade");
+if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target);}}),{threshold:.1});items.forEach(item=>observer.observe(item));}else items.forEach(item=>item.classList.add("visible"));
+</script>
+</body></html>
