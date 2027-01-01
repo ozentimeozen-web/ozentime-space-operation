@@ -47,6 +47,81 @@ header{background:rgba(2,5,12,.94);border-bottom-color:rgba(143,177,215,.12)}
 .metric{background:rgba(2,6,13,.48)}
 footer{background:rgba(1,3,8,.94)}
 @media(max-width:650px){body:before{opacity:.02}body:after{opacity:.06}}
+
+/* 2027 editorial layout refinement — inspired by the supplied reference.
+   Existing Manrope / DM Mono typography, content and project status are retained. */
+:root{--lime:#d9f45a;--paper:#f0f0e7;--paper2:#e9eaf0;--ink:#101722;--ink-muted:#566170}
+body{background-color:#030914}
+.container{width:min(1180px,calc(100% - 48px))}
+.hero{min-height:560px;padding-top:76px;padding-bottom:62px;gap:42px}
+.mission-visual{min-height:370px}
+.metrics{background:var(--lime);color:#111820;border:0;grid-template-columns:repeat(4,1fr)}
+.metric{border-right:1px solid rgba(16,23,34,.18);padding:18px 20px}
+.metric-label{color:#46502b}.metric-value{color:#111820}
+section.content-section{padding:68px 34px;margin:24px 0;border-radius:3px;position:relative;overflow:hidden}
+#mission{background:var(--paper);color:var(--ink)}
+#mission .section-index{color:#596a28}#mission .section-heading p{color:var(--ink-muted)}
+#mission .grid{grid-template-columns:repeat(3,1fr)}
+#mission .card{background:#fafaf5;border:1px solid #d7d9d0;box-shadow:0 8px 24px rgba(24,32,42,.045)}
+#mission .card h3{color:#111820}#mission .card p{color:#566170}
+#mission .card-icon{background:#edf2d7;border-color:#d6e39a;color:#53621c}
+#architecture{background:var(--paper2);color:var(--ink)}
+#architecture .section-index{color:#65752a}#architecture .section-heading p{color:var(--ink-muted)}
+#architecture .card{background:#f8f8f8;border-color:#d6d9df;box-shadow:0 8px 24px rgba(24,32,42,.045)}
+#architecture .card h3{color:#111820}#architecture .card p{color:#566170}
+#architecture .card-icon{background:#e9edf5;border-color:#d1d8e3;color:#354d6a}
+#operations{background:#07111f;color:var(--text);border:1px solid rgba(153,190,224,.12)}
+#operations .grid{grid-template-columns:repeat(3,1fr)}
+#operations .card{min-height:175px;background:linear-gradient(145deg,#101d2d,#0a1422);border-radius:3px}
+#operations .card:hover{transform:translateY(-3px)}
+#development{background:var(--paper);color:var(--ink)}
+#development .section-index{color:#65752a}#development .section-heading p{color:var(--ink-muted)}
+#development .status-panel{background:#fafaf5;border:1px solid #d6d9d0;border-radius:3px;box-shadow:0 8px 26px rgba(24,32,42,.04)}
+#development .status-top h3,#development .status-item strong{color:#17202b}
+#development .status-item{border-color:#dfe1d9}#development .status-item span{color:#596371}
+#development .tag{color:#65752a;border-color:#cbd69b;background:#f2f5df}
+#development .disclaimer{color:#69727d}
+#development .timeline{max-width:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+#development .timeline:before{display:none}
+#development .milestone{display:block;padding:20px;background:#fafaf5;border:1px solid #d9dbd3;border-radius:3px}
+#development .milestone-number{margin-bottom:15px;background:#edf2d7;color:#53621c;border-color:#d6e39a}
+#development .milestone h3{color:#17202b}#development .milestone p{color:#596371}
+#development .state{display:block;margin:5px 0 0;color:#68752e}
+#collaboration{background:var(--lime);color:#111820}
+#collaboration .section-index{color:#4e5d1e}#collaboration .section-heading p{color:#46502b}
+#collaboration .principle{background:rgba(255,255,255,.32);border:1px solid rgba(42,52,13,.2);border-radius:3px}
+#collaboration .principle h2{color:#111820}#collaboration .principle-copy{color:#46502b}
+#collaboration .principle-copy strong{color:#111820}
+#brief{background:#07111f;color:var(--text);border:1px solid rgba(153,190,224,.12)}
+#brief .mission-brief{border-radius:3px}
+/* The philosophy band follows the light editorial treatment in the reference. */
+section.content-section:not([id]){background:var(--paper2);color:var(--ink)}
+section.content-section:not([id]) .section-index{color:#65752a}
+section.content-section:not([id]) .principle{background:#f8f8f4;border-color:#d8dbd2;border-radius:3px}
+section.content-section:not([id]) .principle h2{color:#111820}
+section.content-section:not([id]) .principle-copy{color:#566170}
+section.content-section:not([id]) .principle-copy strong{color:#111820}
+footer{background:#030914}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:30px;padding-top:58px}.mission-visual{min-height:330px}.metrics{grid-template-columns:repeat(2,1fr)}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid rgba(16,23,34,.18)}section.content-section{padding:52px 22px;margin:16px 0}#development .timeline{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.container{width:calc(100% - 28px)}.hero{padding:48px 0 42px;min-height:auto}.mission-visual{min-height:280px}.metrics{grid-template-columns:repeat(2,1fr)}#mission .grid,#architecture .grid,#operations .grid{grid-template-columns:1fr}#development .timeline{grid-template-columns:1fr}.principle{grid-template-columns:1fr;gap:12px;padding:24px}section.content-section{padding:42px 16px}.status-list{grid-template-columns:1fr}}
+
+
+
+/* VULTURE dark-only editorial theme: preserve layout, typography and content. */
+:root{--lime:#55c9e8;--paper:#07111f;--paper2:#091525;--ink:#e8f0f8;--ink-muted:#9aacc0}
+body{background-color:#02050c;color:#e8f0f8}
+.metrics{background:linear-gradient(100deg,#0b263d,#0b1a2b)!important;color:#dff7ff!important;border:1px solid rgba(85,201,232,.24)!important}
+#mission,#architecture,#development,section.content-section:not([id]){background:#050d18!important;color:#e8f0f8!important}
+#mission .card,#architecture .card,#development .status-panel,#development .milestone,section.content-section:not([id]) .principle{background:linear-gradient(145deg,#0c1929,#07111e)!important;color:#e8f0f8!important;border:1px solid rgba(133,177,215,.17)!important;box-shadow:0 12px 32px rgba(0,0,0,.22)!important}
+#mission .card-icon,#architecture .card-icon,#development .milestone-number{background:rgba(65,174,211,.13)!important;color:#78d9f0!important;border-color:rgba(85,201,232,.28)!important}
+#development .tag{color:#8bdff1!important;border-color:rgba(85,201,232,.32)!important;background:rgba(46,151,184,.12)!important}
+#collaboration{background:linear-gradient(115deg,#0a263b,#0b1728)!important;color:#e8f0f8!important;border-top:1px solid rgba(85,201,232,.22)!important;border-bottom:1px solid rgba(85,201,232,.22)!important}
+#collaboration .principle{background:rgba(12,31,49,.9)!important;color:#e8f0f8!important;border:1px solid rgba(85,201,232,.2)!important}
+#operations{background:#050d18!important;color:#e8f0f8!important}
+#operations .card{background:linear-gradient(145deg,#101f31,#091525)!important;color:#e8f0f8!important}
+#brief{background:#050d18!important;color:#e8f0f8!important}
+#brief .card{background:#0b1727!important;color:#e8f0f8!important}
+.metrics *,#collaboration *{color:inherit}
 </style>
 </head>
 <body>
